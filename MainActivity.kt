@@ -40,7 +40,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-// Кэш для изображений, чтобы они не моргали при пролистывании списка
+// кэш картинок
 object ImageCache {
     private val maxMemory = (Runtime.getRuntime().maxMemory() / 1024).toInt()
     private val cacheSize = maxMemory / 8
@@ -55,8 +55,6 @@ object ImageCache {
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        // Скрываем стандартный верхний заголовок приложения
         actionBar?.hide()
 
         setContent {
@@ -82,13 +80,10 @@ data class ArticleData(
 fun NewsFeedLayout() {
     val coroutineScope = rememberCoroutineScope()
 
-    // Теперь по умолчанию открывается technology
     var currentCategory by remember { mutableStateOf("technology") }
     var articleList by remember { mutableStateOf<List<ArticleData>>(emptyList()) }
     var isFetching by remember { mutableStateOf(false) }
     var hasError by remember { mutableStateOf(false) }
-
-    // Убрали "news" из списка
     val categories = listOf("technology", "sports", "entertainment", "science", "business")
 
     LaunchedEffect(currentCategory) {
